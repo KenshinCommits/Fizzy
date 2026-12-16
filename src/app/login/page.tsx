@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, InputHTMLAttributes, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 import { saveSession } from "@/lib/auth";
 
@@ -19,7 +19,6 @@ export default function LoginPage() {
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState("");
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   const isSignup = mode === "signup";
 
@@ -54,7 +53,7 @@ export default function LoginPage() {
         window.setTimeout(() => window.location.assign(`${adminUrl}/?token=${encodeURIComponent(data.token)}#/dashboard`), 300);
         return;
       }
-      const next = searchParams.get("next");
+      const next = new URLSearchParams(window.location.search).get("next");
       const destination = next?.startsWith("/") && !next.startsWith("//") ? next : "/shop";
       window.setTimeout(() => router.replace(destination), 700);
     } catch (error) {
