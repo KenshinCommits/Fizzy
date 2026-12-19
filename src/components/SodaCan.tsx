@@ -7,12 +7,12 @@ import * as THREE from "three";
 useGLTF.preload("/FizzyCan.glb");
 
 const flavorTextures = {
-  lemonLime: "/labels/FizzyLemonTexture.png",
-  grape: "/labels/FizzyGrapeTexture.png",
-  blackCherry: "/labels/watermelon-crush.png", // We will replace these later, but for now map them so it builds
-  strawberryLemonade: "/labels/watermelon-crush.png",
-  watermelon: "/labels/watermelon-crush.png",
-  mango: "/labels/FizzyMangoTexture.png"
+  lemonLime: "/labels/FizzyLemonTexture.webp",
+  grape: "/labels/FizzyGrapeTexture.webp",
+  blackCherry: "/labels/watermelon-crush.webp", // We will replace these later, but for now map them so it builds
+  strawberryLemonade: "/labels/watermelon-crush.webp",
+  watermelon: "/labels/watermelon-crush.webp",
+  mango: "/labels/FizzyMangoTexture.webp"
 };
 
 export type SodaCanProps = {

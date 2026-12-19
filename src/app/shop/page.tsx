@@ -133,7 +133,7 @@ export default function ShopPage() {
           <p className={styles.lede}>Four sparkling fruit sodas. Real ingredients. A seriously good day in every case.</p>
         </div>
         <div className={styles.heroCan}>
-          <img src="/textures/Watermelon.png" alt="Watermelon Crush can" />
+          <img src="/labels/watermelon-crush.webp" alt="Watermelon Crush can" />
         </div>
       </section>
 

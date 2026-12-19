@@ -1,7 +1,7 @@
 "use client";
 
 import * as THREE from "three";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import gsap from "gsap";
 
@@ -24,12 +24,22 @@ export function Bubbles({
   const maxSpeed = speed * 0.005;
 
   // Create geometry and material for our mesh
-  const geometry = new THREE.SphereGeometry(bubbleSize, 16, 16);
+  // Memoized so they are not re-created (and leaked) on every React render.
+  const geometry = useMemo(
+    () => new THREE.SphereGeometry(bubbleSize, 8, 8),
+    [bubbleSize],
+  );
 
-  const material = new THREE.MeshStandardMaterial({
-    transparent: true,
-    opacity,
-  });
+  const material = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        transparent: true,
+        opacity,
+      }),
+    [opacity],
+  );
+
+  const lastBodyColor = useRef("");
 
   // Runs once to create and place our bubbles
   useEffect(() => {
@@ -70,7 +80,12 @@ export function Bubbles({
     }
 
     // Assign current body color to bubble so it looks natural
-    material.color = new THREE.Color(document.body.style.backgroundColor);
+    // Only re-parse the color when it actually changes (avoids a Color alloc per frame).
+    const bodyColor = document.body.style.backgroundColor;
+    if (bodyColor && bodyColor !== lastBodyColor.current) {
+      lastBodyColor.current = bodyColor;
+      material.color.set(bodyColor);
+    }
 
     for (let i = 0; i < count; i++) {
       meshRef.current.getMatrixAt(i, o.matrix);

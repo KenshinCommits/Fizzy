@@ -24,6 +24,7 @@ export default function FluidRibbon({ activeFlavor, flavors }: FluidRibbonProps)
   const currentStripeRef = useRef<SVGPolygonElement>(null);
   const nextStripeRef = useRef<SVGPolygonElement>(null);
   const prevFlavorRef = useRef(activeFlavor);
+  const filterGroupRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
     if (activeFlavor === prevFlavorRef.current) return;
@@ -39,7 +40,15 @@ export default function FluidRibbon({ activeFlavor, flavors }: FluidRibbonProps)
       turbFreq: 0.015,
     };
 
+    // The turbulence filter is costly to rasterize across the whole viewport, so
+    // it is attached only while the transition runs and removed once idle.
+    const filterGroup = filterGroupRef.current;
+    filterGroup?.setAttribute("filter", "url(#kombuLiquidFilter)");
+
     const tl = gsap.timeline({
+      onComplete: () => {
+        filterGroup?.removeAttribute("filter");
+      },
       onUpdate: () => {
         if (dispRef.current) {
           dispRef.current.scale.baseVal = animState.turbScale;
@@ -96,6 +105,11 @@ export default function FluidRibbon({ activeFlavor, flavors }: FluidRibbonProps)
     }
 
     prevFlavorRef.current = activeFlavor;
+
+    return () => {
+      tl.kill();
+      filterGroup?.removeAttribute("filter");
+    };
   }, [activeFlavor, flavors]);
 
   const currentFlavor = flavors[activeFlavor] || flavors[0];
@@ -135,7 +149,7 @@ export default function FluidRibbon({ activeFlavor, flavors }: FluidRibbonProps)
               ref={turbRef}
               type="fractalNoise"
               baseFrequency="0.015"
-              numOctaves="3"
+              numOctaves="2"
               result="noise"
             />
             <feDisplacementMap
@@ -151,7 +165,7 @@ export default function FluidRibbon({ activeFlavor, flavors }: FluidRibbonProps)
 
         <rect x="0" y="0" width="1440" height="900" fill={leftBase} />
 
-        <g filter="url(#kombuLiquidFilter)">
+        <g ref={filterGroupRef}>
           <polygon
             points="620,0 1440,0 1440,900 180,900"
             fill={rightBase}

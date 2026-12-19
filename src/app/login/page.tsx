@@ -91,8 +91,8 @@ export default function LoginPage() {
           <div className={styles.sun} />
           <div className={styles.orbitOne} /><div className={styles.orbitTwo} />
           <div className={styles.cans} aria-hidden="true">
-            <img className={styles.canBack} src="/labels/FizzyLemonTexture.png" alt="" />
-            <img className={styles.canFront} src="/labels/watermelon-crush.png" alt="" />
+            <img className={styles.canBack} src="/labels/FizzyLemonTexture.webp" alt="" />
+            <img className={styles.canFront} src="/labels/watermelon-crush.webp" alt="" />
           </div>
           <div className={styles.bubble}>Oh, you look like good company.<i /></div>
           <p className={styles.storyFoot}><b />A little curious. A lot of personality.</p>
