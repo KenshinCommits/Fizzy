@@ -202,18 +202,6 @@ export class AgentController {
     }
   }
 
-  async getConversation(req: Request, res: Response) {
-    try {
-      const { id } = req.params;
-      const conversation = await Conversation.findById(id).populate('userId', 'email firstName lastName');
-      if (!conversation) return res.status(404).json({ error: 'Conversation not found' });
-      res.json({ conversation });
-    } catch (error) {
-      logger.error('Get conversation error:', error);
-      res.status(500).json({ error: 'Failed to fetch conversation' });
-    }
-  }
-
   /**
    * GET /api/agent/conversations/:id/recording
    * Returns the Retell recording URL for a conversation.

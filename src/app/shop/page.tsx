@@ -10,7 +10,7 @@ import { Product3D } from "@/components/Product3D";
 import { FulkyVoiceAssistant } from "@/components/FulkyVoiceAssistant";
 import styles from "./shop.module.css";
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:5000/api";
 
 type Product = {
   _id: string;

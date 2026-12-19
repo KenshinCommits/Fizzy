@@ -122,17 +122,17 @@ export function AgentPage({ openCustomer }: CustomerProps) {
         {data.conversations.length ? (
           data.conversations.map((v) => {
             const c = data.customers.find((c) => c.userId === v.customerId);
-            if (!c) return null;
+            const customerName = c?.customerName || "Customer";
             return (
               <div className="agent-conversation" key={v.id}>
                 <button
                   className="person-cell"
-                  onClick={() => openCustomer(c.userId)}
+                  onClick={() => c && openCustomer(c.userId)}
                 >
-                  <Avatar name={c.customerName} />
+                  <Avatar name={customerName} />
                   <span>
-                    <b>{c.customerName}</b>
-                    <small>{v.triggerReason}</small>
+                    <b>{customerName}</b>
+                    <small>{v.triggerReason || "Inquiry"}</small>
                   </span>
                 </button>
                 <div>

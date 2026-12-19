@@ -12,18 +12,17 @@ export function Leads({ openCustomer }: CustomerProps) {
   const [intent, setIntent] = useState("All intent");
   const rows = [...data.leads]
     .filter((l) => {
-      const c = data.customers.find((c) => c.userId === l.customerId)!;
+      const c = data.customers.find((c) => c.userId === l.customerId);
+      const name = c ? `${c.customerName || ""} ${c.company || ""}` : "";
       return (
-        `${c.customerName} ${c.company}`
-          .toLowerCase()
-          .includes(q.toLowerCase()) &&
-        (intent === "All intent" || c.intent === intent)
+        name.toLowerCase().includes(q.toLowerCase()) &&
+        (intent === "All intent" || (c && c.intent === intent))
       );
     })
     .sort(
       (a, b) =>
-        data.customers.find((c) => c.userId === b.customerId)!.leadScore -
-        data.customers.find((c) => c.userId === a.customerId)!.leadScore,
+        (data.customers.find((c) => c.userId === b.customerId)?.leadScore ?? 0) -
+        (data.customers.find((c) => c.userId === a.customerId)?.leadScore ?? 0),
     );
   return (
     <>
@@ -77,32 +76,33 @@ export function Leads({ openCustomer }: CustomerProps) {
               {rows.map((l) => {
                 const c = data.customers.find(
                   (c) => c.userId === l.customerId,
-                )!;
+                );
+                const customerName = c?.customerName || "Lead";
                 return (
                   <tr key={l.id}>
                     <td>
                       <button
                         className="person-cell"
-                        onClick={() => openCustomer(c.userId)}
+                        onClick={() => c && openCustomer(c.userId)}
                       >
-                        <Avatar name={c.customerName} />
+                        <Avatar name={customerName} />
                         <span>
-                          <b>{c.company || c.customerName}</b>
-                          <small>{c.customerType}</small>
+                          <b>{c?.company || customerName}</b>
+                          <small>{c?.customerType || "D2C"}</small>
                         </span>
                       </button>
                     </td>
                     <td>{l.source}</td>
                     <td>
-                      <Score value={c.leadScore} />
-                      <small className="cell-sub">{c.intent}</small>
+                      <Score value={c?.leadScore ?? 0} />
+                      <small className="cell-sub">{c?.intent ?? "Low"}</small>
                     </td>
                     <td>
                       {data.products.find((p) => p.id === l.productId)?.name}
                     </td>
                     <td>
                       <select
-                        aria-label={`Stage for ${c.customerName}`}
+                        aria-label={`Stage for ${customerName}`}
                         value={l.stage}
                         onChange={(e) =>
                           moveLead(l.id, e.target.value as PipelineStage)
@@ -124,7 +124,7 @@ export function Leads({ openCustomer }: CustomerProps) {
                     <td>
                       <button
                         className="action-text"
-                        onClick={() => openCustomer(c.userId)}
+                        onClick={() => c && openCustomer(c.userId)}
                       >
                         {l.nextAction}
                         <ArrowUpRight size={13} />

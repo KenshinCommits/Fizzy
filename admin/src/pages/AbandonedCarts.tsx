@@ -71,16 +71,17 @@ export function AbandonedCarts({ openCustomer }: CustomerProps) {
               {data.carts.map((cart, i) => {
                 const c = data.customers.find(
                   (c) => c.userId === cart.customerId,
-                )!;
+                );
+                const customerName = c?.customerName || "Customer";
                 return (
                   <tr key={cart.id}>
                     <td>
                       <button
                         className="person-cell"
-                        onClick={() => openCustomer(c.userId)}
+                        onClick={() => c && openCustomer(c.userId)}
                       >
-                        <Avatar name={c.customerName} />
-                        <b>{c.customerName}</b>
+                        <Avatar name={customerName} />
+                        <b>{customerName}</b>
                       </button>
                     </td>
                     <td className="strong">{money(cart.value)}</td>
@@ -88,7 +89,7 @@ export function AbandonedCarts({ openCustomer }: CustomerProps) {
                     <td>{time(cart.abandonedAt)}</td>
                     <td>{[18, 33, 93][i]} min · demo snapshot</td>
                     <td>
-                      <Badge tone="blue">{c.intent}</Badge>
+                      <Badge tone="blue">{c?.intent || "Low"}</Badge>
                     </td>
                     <td>
                       <Badge tone="sea">
