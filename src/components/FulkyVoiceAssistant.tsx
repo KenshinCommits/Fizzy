@@ -5,7 +5,7 @@ import styles from "./FulkyVoiceAssistant.module.css";
 import { AUTH_TOKEN_KEY } from "@/lib/auth";
 
 const apiUrl =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api";
+  process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:5000/api";
 
 export function FulkyVoiceAssistant() {
   const [open, setOpen] = useState(false);

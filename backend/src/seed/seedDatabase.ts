@@ -72,20 +72,24 @@ async function seed() {
     // ── Step 2: Seed admin & salespeople users ────────────────────
     logger.info('\n[2/8] Seeding admin and salespeople...');
 
-    const adminEmail = 'admin@fizzi.in';
+    const adminEmail = process.env.DEMO_ADMIN_EMAIL || 'admin@fizzi.in';
+    const adminPassword = process.env.DEMO_ADMIN_PASSWORD || 'Fizzi@Admin2026';
     let adminUser = await User.findOne({ email: adminEmail });
     if (!adminUser) {
       adminUser = await User.create({
         email: adminEmail,
-        password: 'Fizzi@Admin2026',
+        password: adminPassword,
         firstName: 'Admin',
         lastName: 'Fizzi',
         customerType: 'd2c',
         role: 'super_admin'
       });
-      logger.info('✓ Admin user created: admin@fizzi.in / Fizzi@Admin2026');
+      logger.info(`✓ Admin user created: ${adminEmail} / ${adminPassword}`);
     } else {
-      logger.info('✓ Admin user already exists, skipped');
+      adminUser.password = adminPassword;
+      adminUser.role = 'super_admin';
+      await adminUser.save();
+      logger.info(`✓ Admin user synced: ${adminEmail}`);
     }
 
     // Salesperson users

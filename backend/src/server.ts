@@ -46,9 +46,11 @@ const startServer = async () => {
     // Initialize scoring service
     await scoringService.initialize();
     
-    // Start listening
-    server.listen(config.port, () => {
-      logger.info(`🚀 Fizzi Backend running on port ${config.port}`);
+    // Default to 127.0.0.1 locally to avoid the macOS AirPlay conflict on 0.0.0.0:5000.
+    // Containers and hosted deploys must set HOST=0.0.0.0 to be reachable.
+    const host = process.env.HOST || '127.0.0.1';
+    server.listen(config.port as number, host, () => {
+      logger.info(`🚀 Fizzi Backend running on http://${host}:${config.port}`);
       logger.info(`Environment: ${config.nodeEnv}`);
       logger.info(`Frontend URL: ${config.frontend.url}`);
     });

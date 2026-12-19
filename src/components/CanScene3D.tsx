@@ -148,22 +148,22 @@ export default function CanScene3D({
       // Color-matched metallic rim and lid materials matching the can texture background
       const canRimMaterial = new THREE.MeshStandardMaterial({
         color: canBgColor,
-        metalness: 0.62,
-        roughness: 0.18,
-        envMapIntensity: 1.8,
+        metalness: 0.9,
+        roughness: 0.1,
+        envMapIntensity: 2.0,
       });
 
       const canLidMaterial = new THREE.MeshStandardMaterial({
         color: canBgColor,
-        metalness: 0.68,
-        roughness: 0.22,
-        envMapIntensity: 1.8,
+        metalness: 0.9,
+        roughness: 0.15,
+        envMapIntensity: 2.0,
       });
 
       // Can body texture
       const texture = textureLoader.load(imgUrl);
       texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       texture.minFilter = THREE.LinearMipmapLinearFilter;
       texture.magFilter = THREE.LinearFilter;
       texture.generateMipmaps = true;
@@ -186,9 +186,9 @@ export default function CanScene3D({
 
       const bodyMaterial = new THREE.MeshStandardMaterial({
         map: texture,
-        metalness: 0.60,
-        roughness: 0.18,
-        envMapIntensity: 1.8,
+        metalness: 0.85,
+        roughness: 0.12,
+        envMapIntensity: 2.0,
       });
 
       const bodyMesh = new THREE.Mesh(bodyGeometry, bodyMaterial);

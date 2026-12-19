@@ -91,7 +91,8 @@ export function Pipeline({ openCustomer }: CustomerProps) {
                 cards.map((l) => {
                   const c = data.customers.find(
                     (c) => c.userId === l.customerId,
-                  )!;
+                  );
+                  const customerName = c?.customerName || "Opportunity";
                   return (
                     <article
                       className={`pipeline-card ${dragging === l.id ? "dragging" : ""}`}
@@ -107,16 +108,16 @@ export function Pipeline({ openCustomer }: CustomerProps) {
                       }}
                     >
                       <div className="inline">
-                        <Badge>{c.customerType}</Badge>
+                        <Badge>{c?.customerType || "D2C"}</Badge>
                         <GripVertical size={15} className="push-right muted" />
                       </div>
                       <button
                         className="pipeline-person"
-                        onClick={() => openCustomer(c.userId)}
+                        onClick={() => c && openCustomer(c.userId)}
                       >
-                        <b>{c.company || c.customerName}</b>
+                        <b>{c?.company || customerName}</b>
                         <small>
-                          {c.company ? c.customerName : "Direct customer"}
+                          {c?.company ? customerName : "Direct customer"}
                         </small>
                       </button>
                       <p>
@@ -124,15 +125,15 @@ export function Pipeline({ openCustomer }: CustomerProps) {
                       </p>
                       <strong>{money(l.value)}</strong>
                       <div className="pipeline-score">
-                        <Score value={c.leadScore} />
-                        <span>{c.lastActive}</span>
+                        <Score value={c?.leadScore ?? 0} />
+                        <span>{c?.lastActive || "—"}</span>
                       </div>
                       <div className="next-action">
                         <span>NEXT ACTION</span>
                         <p>{l.nextAction}</p>
                       </div>
                       <select
-                        aria-label={`Move ${c.company || c.customerName}`}
+                        aria-label={`Move ${c?.company || customerName}`}
                         value={stage}
                         onChange={(e) =>
                           moveLead(l.id, e.target.value as PipelineStage)

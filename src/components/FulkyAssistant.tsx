@@ -2,7 +2,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { AUTH_TOKEN_KEY } from "@/lib/auth";
 import styles from "./FulkyAssistant.module.css";
-const api = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api";
+const api = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:5000/api";
 type Product = { _id: string; name: string; description: string; price: number; currency?: string; packSize?: string; stock: number; images?: string[]; tone?: string };
 type Message = { role: 'customer' | 'agent'; content: string; products?: Product[] };
 export function FulkyAssistant() {
