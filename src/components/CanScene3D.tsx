@@ -56,7 +56,7 @@ export default function CanScene3D({
       powerPreference: "high-performance",
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
     rendererRef.current = renderer;
@@ -330,9 +330,14 @@ export default function CanScene3D({
     container.addEventListener("pointerleave", handlePointerUp);
 
     // 8. Animation render loop
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
+    let isVisible = false;
 
     const animate = () => {
+      if (!isVisible) {
+        animFrameId.current = null;
+        return;
+      }
       animFrameId.current = requestAnimationFrame(animate);
       const time = clock.getElapsedTime();
 
@@ -355,10 +360,24 @@ export default function CanScene3D({
 
       renderer.render(scene, camera);
     };
-    animate();
+
+    // Only run the render loop while the storefront is on screen; the canvas
+    // otherwise burns a full GPU frame every tick behind the Hero/SkyDive scenes.
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible && animFrameId.current === null) {
+          animFrameId.current = requestAnimationFrame(animate);
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    visibilityObserver.observe(container);
 
     return () => {
+      visibilityObserver.disconnect();
       if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
+      animFrameId.current = null;
       window.removeEventListener("resize", handleResize);
       container.removeEventListener("pointerdown", handlePointerDown);
       container.removeEventListener("pointermove", handlePointerMove);
@@ -375,6 +394,17 @@ export default function CanScene3D({
           gsap.killTweensOf(shadow.material);
         }
       });
+      scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.geometry.dispose();
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m: THREE.Material & { map?: THREE.Texture | null }) => {
+            m.map?.dispose();
+            m.dispose();
+          });
+        }
+      });
+      scene.environment?.dispose();
       renderer.dispose();
     };
   }, [canImages]);

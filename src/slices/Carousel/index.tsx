@@ -11,10 +11,6 @@ import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 import "./storefront.css";
 
-import strawberryCan from "@/assets/can-strawberry.png";
-import cherryCan from "@/assets/can-cherry-lime.png";
-import mapleCan from "@/assets/can-maple-ginger.png";
-import raspberryCan from "@/assets/can-raspberry.png";
 
 
 import slide1 from "@/assets/slide-1.png";
@@ -50,7 +46,7 @@ const flavors: Flavor[] = [
     id: "watermelon-crush",
     title: ["watermelon", "crush"],
     description: "Cooler sips, bigger days. Refreshing sparkling watermelon craft soda made with real fruit juice, clean ingredients, and crisp bubbles.",
-    image: "/textures/Watermelon.png",
+    image: "/labels/watermelon-crush.webp",
     bgImage: slide1.src,
     color: "#e44d4d",
     textColor: "#212121",
@@ -66,7 +62,7 @@ const flavors: Flavor[] = [
     id: "yuzu-citrus-fizz",
     title: ["yuzu citrus", "fizz"],
     description: "Bright citrus, bigger days. Zesty sparkling yuzu juice packed with sun-ripened citrus notes, natural flavours, and low sugar refreshment.",
-    image: "/textures/FizzyLemonTexture.png",
+    image: "/labels/FizzyLemonTexture.webp",
     bgImage: slide2.src,
     color: "#f3cc36",
     textColor: "#212121",
@@ -82,7 +78,7 @@ const flavors: Flavor[] = [
     id: "berry-wave",
     title: ["berry", "wave"],
     description: "Mixed berries, higher moods. Crisp sparkling mixed berry and grape fusion bursting with dark berry sweetness and fizzy delight.",
-    image: "/textures/FizzyGrapeTexture.png",
+    image: "/labels/FizzyGrapeTexture.webp",
     bgImage: slide3.src,
     color: "#9255ad",
     textColor: "#212121",
@@ -98,7 +94,7 @@ const flavors: Flavor[] = [
     id: "mango-splash",
     title: ["mango", "splash"],
     description: "Juicy mango, endless summer. Pure tropical sunshine and real mango juice with sparkling soda bubbles, low calories, and good vibes.",
-    image: "/textures/FizzyMangoTexture.png",
+    image: "/labels/FizzyMangoTexture.webp",
     bgImage: slide4.src,
     color: "#f47b20",
     textColor: "#212121",

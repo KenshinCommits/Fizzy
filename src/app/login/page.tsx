@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, InputHTMLAttributes, useState } from "react";
+import { FormEvent, InputHTMLAttributes, Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { saveSession } from "@/lib/auth";
@@ -92,8 +92,8 @@ export default function LoginPage() {
           <div className={styles.sun} />
           <div className={styles.orbitOne} /><div className={styles.orbitTwo} />
           <div className={styles.cans} aria-hidden="true">
-            <img className={styles.canBack} src="/labels/FizzyLemonTexture.png" alt="" />
-            <img className={styles.canFront} src="/labels/watermelon-crush.png" alt="" />
+            <img className={styles.canBack} src="/labels/FizzyLemonTexture.webp" alt="" />
+            <img className={styles.canFront} src="/labels/watermelon-crush.webp" alt="" />
           </div>
           <div className={styles.bubble}>Oh, you look like good company.<i /></div>
           <p className={styles.storyFoot}><b />A little curious. A lot of personality.</p>
@@ -129,4 +129,12 @@ export default function LoginPage() {
 
 function Field({ label, name, type = "text", ...props }: { label: string; name: string } & InputHTMLAttributes<HTMLInputElement>) {
   return <label className={styles.field}>{label}<input name={name} type={type} required {...props} /></label>;
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginContent />
+    </Suspense>
+  );
 }
